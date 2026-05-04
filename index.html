@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ASTA — Astronomy Science Team/Association. Komunitas pecinta astronomi Indonesia yang aktif, inklusif, dan menginspirasi." />
+  <title>ASTA — Astronomy Science Team / Association</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="index.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="page-wrap">
+
+    <!-- ── NAV ──────────────────────────────────────────── -->
+    <nav class="nav" id="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <circle cx="15" cy="15" r="14" stroke="url(#nl1)" stroke-width="1.5"/>
+            <circle cx="15" cy="15" r="5" fill="url(#nl1)"/>
+            <ellipse cx="15" cy="15" rx="14" ry="5" stroke="url(#nl1)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <defs><linearGradient id="nl1" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          </svg>
+          <div class="nav-logo-text">
+            <span class="nav-logo-title">ASTA</span>
+            <span class="nav-logo-sub">Astronomy Science Team</span>
+          </div>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links">
+          <a href="#tentang" class="nav-link">Tentang</a>
+          <a href="#modul" class="nav-link">Modul</a>
+          <a href="#aktivitas" class="nav-link">Aktivitas</a>
+          <a href="#manfaat" class="nav-link">Manfaat</a>
+          <a href="daftar.html" class="btn btn-primary btn-sm">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            Daftar Sekarang
+          </a>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#tentang" class="nav-link" onclick="closeMobile()">Tentang</a>
+        <a href="#modul" class="nav-link" onclick="closeMobile()">Modul</a>
+        <a href="#aktivitas" class="nav-link" onclick="closeMobile()">Aktivitas</a>
+        <a href="#manfaat" class="nav-link" onclick="closeMobile()">Manfaat</a>
+        <a href="daftar.html" class="btn btn-primary" style="margin-top:8px;justify-content:center">Daftar Sekarang</a>
+      </div>
+    </nav>
+
+    <!-- ── HERO ──────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge fade-up">
+            <div class="hero-badge-dot"></div>
+            <span>Komunitas Aktif &nbsp;·&nbsp; Est. 28 April 2026</span>
+          </div>
+
+          <h1 class="hero-title fade-up d1">
+            <span class="hero-line1">Jelajahi Alam</span>
+            <span class="hero-line2">Semesta <span class="hero-accent">Bersama</span></span>
+            <span class="hero-asta">ASTA</span>
+          </h1>
+
+          <p class="hero-sub fade-up d2">
+            ASTA — Astronomy Science Team/Association — adalah komunitas pecinta astronomi Indonesia. Dari bintang, planet, galaksi, hingga astrofotografi — semua ada di sini.
+          </p>
+
+          <div class="hero-actions fade-up d3">
+            <a href="daftar.html" class="btn btn-primary btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 5l7 7-7 7"/><path d="M5 12h15"/></svg>
+              Mulai Pendaftaran
+            </a>
+            <a href="#tentang" class="btn btn-outline btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Pelajari ASTA
+            </a>
+          </div>
+
+          <div class="hero-stats fade-up d4">
+            <div class="hero-stat">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <strong id="memberCount">–</strong>
+              <span>anggota bergabung</span>
+            </div>
+            <div class="hero-stat-sep"></div>
+            <div class="hero-stat">
+              <div class="live-dot"></div>
+              <span>Data Realtime</span>
+            </div>
+            <div class="hero-stat-sep"></div>
+            <div class="hero-stat">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Komunitas Inklusif</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up d5">
+          <div class="planet-wrap">
+            <!-- Orbit rings -->
+            <div class="orbit orbit-1">
+              <div class="orbit-satellite sat-blue"></div>
+            </div>
+            <div class="orbit orbit-2">
+              <div class="orbit-satellite sat-purple"></div>
+            </div>
+            <div class="orbit orbit-3">
+              <div class="orbit-satellite sat-cyan"></div>
+            </div>
+            <!-- Planet SVG -->
+            <svg class="planet-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="pGrad" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%"   stop-color="#818cf8"/>
+                  <stop offset="45%"  stop-color="#4338ca"/>
+                  <stop offset="100%" stop-color="#1a1456"/>
+                </radialGradient>
+                <radialGradient id="ringGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="#a5b4fc" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#4338ca" stop-opacity="0.05"/>
+                </radialGradient>
+                <filter id="planetGlow">
+                  <feGaussianBlur stdDeviation="10" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <!-- Ring back -->
+              <ellipse cx="150" cy="168" rx="132" ry="28" fill="none" stroke="url(#ringGrad)" stroke-width="20" opacity="0.45"/>
+              <!-- Planet sphere -->
+              <circle cx="150" cy="150" r="92" fill="url(#pGrad)" filter="url(#planetGlow)"/>
+              <!-- Surface bands -->
+              <ellipse cx="150" cy="130" rx="90" ry="12" fill="#6366f1" opacity="0.28"/>
+              <ellipse cx="150" cy="154" rx="90" ry="8" fill="#818cf8" opacity="0.18"/>
+              <ellipse cx="150" cy="174" rx="88" ry="10" fill="#4338ca" opacity="0.28"/>
+              <!-- Specular highlight -->
+              <ellipse cx="115" cy="116" rx="34" ry="22" fill="white" opacity="0.1"/>
+              <!-- Ring front -->
+              <ellipse cx="150" cy="168" rx="132" ry="28" fill="none" stroke="url(#ringGrad)" stroke-width="10" opacity="0.28"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── TENTANG ────────────────────────────────────────── -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Left: info -->
+          <div>
+            <span class="section-label fade-up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              Tentang Kami
+            </span>
+            <h2 class="section-title fade-up d1">Apa itu <span>ASTA?</span></h2>
+            <p class="section-desc fade-up d2" style="margin-bottom:28px">
+              ASTA adalah komunitas astronomi Indonesia yang berdiri pada <strong>28 April 2026</strong>. Kami mempertemukan para pecinta langit dari seluruh Indonesia untuk belajar, berdiskusi, dan menjelajahi keajaiban alam semesta bersama.
+            </p>
+
+            <div class="feature-list fade-up d3">
+              <div class="feature-item">
+                <div class="feature-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="feature-text">
+                  <strong>Untuk Semua Kalangan</strong>
+                  <p>Dari pemula hingga yang sudah berpengalaman — semua disambut di ASTA.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div class="feature-text">
+                  <strong>Pembelajaran Terstruktur</strong>
+                  <p>Sistem belajar dari dasar hingga astrofisika tingkat lanjut.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="feature-text">
+                  <strong>Komunitas Aktif</strong>
+                  <p>Diskusi dari obrolan santai hingga pembahasan konsep ilmiah mendalam.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8l4 4-4 4"/><path d="M8 12h8"/></svg>
+                </div>
+                <div class="feature-text">
+                  <strong>Tujuan Kami</strong>
+                  <p>Membangun komunitas aktif, nyaman, dan penuh rasa ingin tahu terhadap astronomi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: stats + vision/mission -->
+          <div class="fade-up d2">
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-num blue" id="statCount">–</div>
+                <div class="stat-label">Anggota Terdaftar</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num purple">2026</div>
+                <div class="stat-label">Tahun Berdiri</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num green">5+</div>
+                <div class="stat-label">Topik Diskusi</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num amber">∞</div>
+                <div class="stat-label">Semangat Belajar</div>
+              </div>
+            </div>
+
+            <div class="vm-cards">
+              <div class="vm-card">
+                <div class="vm-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                  <div class="vm-card-title">VISI ASTA</div>
+                  <div class="vm-card-desc">Menjadi komunitas astronomi Indonesia yang aktif, inklusif, dan menginspirasi setiap pecinta langit.</div>
+                </div>
+              </div>
+              <div class="vm-card">
+                <div class="vm-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                  <div class="vm-card-title">MISI ASTA</div>
+                  <div class="vm-card-desc">Menyediakan platform belajar, berbagi, dan berdiskusi tentang astronomi untuk semua kalangan.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── MODUL ──────────────────────────────────────────── -->
+    <section class="section" id="modul">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Jalur Pembelajaran
+          </span>
+          <h2 class="section-title">Modul <span>Belajar ASTA</span></h2>
+          <p class="section-desc">Dari pemula hingga mahir — jalur belajar yang terstruktur dan menyenangkan.</p>
+        </div>
+
+        <div class="module-grid">
+          <div class="module-card fade-up d1" data-color="cyan">
+            <div class="module-badge badge-cyan">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21.02 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              PEMULA
+            </div>
+            <div class="module-icon-wrap cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+            </div>
+            <h3 class="module-title">Basic Astronomy</h3>
+            <p class="module-desc">Kenalan dengan dunia astronomi dari nol. Tata surya, fase bulan, bintang, dan fenomena sehari-hari.</p>
+            <div class="module-tags">
+              <span class="module-tag">Tata Surya</span>
+              <span class="module-tag">Fase Bulan</span>
+              <span class="module-tag">Bintang</span>
+              <span class="module-tag">Planet</span>
+            </div>
+          </div>
+
+          <div class="module-card fade-up d2" data-color="blue">
+            <div class="module-badge badge-blue">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              MENENGAH
+            </div>
+            <div class="module-icon-wrap blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="14.83" y1="9.17" x2="18.36" y2="5.64"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg>
+            </div>
+            <h3 class="module-title">Intermediate Concepts</h3>
+            <p class="module-desc">Dalami galaksi, nebula, lubang hitam, spektrum cahaya, dan metode observasi astronomi modern.</p>
+            <div class="module-tags">
+              <span class="module-tag">Galaksi</span>
+              <span class="module-tag">Nebula</span>
+              <span class="module-tag">Black Hole</span>
+              <span class="module-tag">Teleskop</span>
+            </div>
+          </div>
+
+          <div class="module-card fade-up d3" data-color="purple">
+            <div class="module-badge badge-purple">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+              LANJUTAN
+            </div>
+            <div class="module-icon-wrap purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 18.49l6-6.01 4 4L22 6.92"/><path d="M21 7h-6"/><path d="M21 7v6"/></svg>
+            </div>
+            <h3 class="module-title">Astrophysics Advanced</h3>
+            <p class="module-desc">Relativitas, kosmologi, gelombang gravitasi, materi gelap, dan evolusi bintang tingkat lanjut.</p>
+            <div class="module-tags">
+              <span class="module-tag">Kosmologi</span>
+              <span class="module-tag">Relativitas</span>
+              <span class="module-tag">Dark Matter</span>
+              <span class="module-tag">Gravitasi</span>
+            </div>
+          </div>
+
+          <div class="module-card fade-up d4" data-color="amber">
+            <div class="module-badge badge-amber">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              SANTAI
+            </div>
+            <div class="module-icon-wrap amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="module-title">Casual Discussion</h3>
+            <p class="module-desc">Ngobrol santai tentang berita astronomi, film sci-fi, astrofotografi, atau sekadar berbagi rasa penasaran.</p>
+            <div class="module-tags">
+              <span class="module-tag">Obrolan</span>
+              <span class="module-tag">Astrofoto</span>
+              <span class="module-tag">Berita</span>
+              <span class="module-tag">Tanya Jawab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── AKTIVITAS ──────────────────────────────────────── -->
+    <section class="section" id="aktivitas">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Kegiatan ASTA
+          </span>
+          <h2 class="section-title">Apa yang kami <span>lakukan?</span></h2>
+          <p class="section-desc">Berbagai kegiatan seru menanti — dari belajar santai sampai eksplorasi sains mendalam.</p>
+        </div>
+
+        <div class="activities-grid">
+          <div class="activity-card fade-up d1">
+            <div class="activity-icon purple-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="activity-body">
+              <h3>Diskusi Astronomi</h3>
+              <p>Forum diskusi aktif tentang bintang, planet, galaksi, lubang hitam, dan fenomena alam semesta lainnya setiap hari.</p>
+            </div>
+          </div>
+
+          <div class="activity-card fade-up d2">
+            <div class="activity-icon blue-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><circle cx="9" cy="15" r="2"/><path d="M15 13h2"/><path d="M15 17h2"/></svg>
+            </div>
+            <div class="activity-body">
+              <h3>Berbagi Foto Langit</h3>
+              <p>Bagikan hasil astrofotografi kamu dan dapatkan masukan dari sesama anggota ASTA yang berpengalaman.</p>
+            </div>
+          </div>
+
+          <div class="activity-card fade-up d3">
+            <div class="activity-icon green-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="activity-body">
+              <h3>Tanya Jawab Sains</h3>
+              <p>Punya pertanyaan tentang alam semesta? Tanya langsung ke komunitas dan para anggota berpengalaman siap menjawab.</p>
+            </div>
+          </div>
+
+          <div class="activity-card fade-up d4">
+            <div class="activity-icon cyan-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v3"/><path d="M8 11h3"/></svg>
+            </div>
+            <div class="activity-body">
+              <h3>Pengamatan Bersama</h3>
+              <p>Sesi pengamatan langit malam bersama anggota ASTA secara online maupun offline di berbagai kota Indonesia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── MANFAAT ────────────────────────────────────────── -->
+    <section class="section" id="manfaat">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Keuntungan
+          </span>
+          <h2 class="section-title">Kenapa bergabung <span>ASTA?</span></h2>
+          <p class="section-desc">Dapatkan pengalaman belajar astronomi yang menyenangkan bersama komunitas yang supportif.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card fade-up d1">
+            <div class="benefit-num">01</div>
+            <div class="benefit-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Komunitas Aktif</h3>
+            <p>Anggota aktif setiap hari. Chat, diskusi, dan konten menarik mengalir tanpa henti di grup ASTA.</p>
+          </div>
+
+          <div class="benefit-card fade-up d2">
+            <div class="benefit-num">02</div>
+            <div class="benefit-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Ramah Untuk Pemula</h3>
+            <p>Baru kenal astronomi? Tidak masalah. Semua anggota siap membantu dari nol hingga mahir.</p>
+          </div>
+
+          <div class="benefit-card fade-up d3">
+            <div class="benefit-num">03</div>
+            <div class="benefit-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </div>
+            <h3>Update Rutin</h3>
+            <p>Info fenomena langit, penemuan terbaru, dan berita astronomi dunia terus diupdate untuk kamu.</p>
+          </div>
+
+          <div class="benefit-card fade-up d4">
+            <div class="benefit-num">04</div>
+            <div class="benefit-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.38h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.79-.79a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 17"/></svg>
+            </div>
+            <h3>Grup WhatsApp Eksklusif</h3>
+            <p>Langsung terhubung dengan seluruh anggota ASTA lewat grup WhatsApp yang aktif dan terorganisir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── CTA ────────────────────────────────────────────── -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box fade-up">
+          <div class="cta-glow"></div>
+          <div class="cta-content">
+            <div class="cta-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Mulai Perjalananmu
+            </div>
+            <h2 class="section-title" style="margin-bottom:14px">
+              Siap Menjelajahi Langit<br>Bersama <span>ASTA?</span>
+            </h2>
+            <p class="section-desc" style="margin:0 auto 36px;max-width:480px">
+              Daftar sekarang dan bergabunglah dengan komunitas astronomi. Gratis, mudah, dan penuh manfaat.
+            </p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+              <a href="daftar.html" class="btn btn-primary btn-lg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 5l7 7-7 7"/><path d="M5 12h15"/></svg>
+                Mulai Pendaftaran Sekarang
+              </a>
+              <a href="verify.html" class="btn btn-outline btn-lg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Cek Status Anggota
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ─────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-logo">
+          <svg width="22" height="22" viewBox="0 0 30 30" fill="none">
+            <circle cx="15" cy="15" r="14" stroke="url(#fl1)" stroke-width="1.5"/>
+            <circle cx="15" cy="15" r="5" fill="url(#fl1)"/>
+            <ellipse cx="15" cy="15" rx="14" ry="5" stroke="url(#fl1)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <defs><linearGradient id="fl1" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          </svg>
+          ASTA
+        </div>
+        <div class="footer-tagline">Astronomy Science Team / Association</div>
+        <div class="footer-links">
+          <a href="daftar.html">Daftar Anggota</a>
+          <a href="verify.html">Verifikasi ID</a>
+          <a href="admin/astronomyasta.html">Admin Panel</a>
+        </div>
+        <div class="footer-meta">
+          <span>Berdiri 28 April 2026</span>
+          <span class="footer-sep"></span>
+          <span>Komunitas astronomi untuk semua kalangan</span>
+          <span class="footer-sep"></span>
+          <span>Indonesia</span>
+        </div>
+        <div class="footer-copy">© 2026 ASTA — Astronomy Science Team/Association. Semua hak dilindungi.</div>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script src="common.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
